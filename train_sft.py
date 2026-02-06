@@ -155,7 +155,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--train_data_file",
         type=str,
-        default="/scratch/gpfs/SJLESLIE/prakhar/puzzles_data/zebra_train_data_new.csv",
+        default="/scratch/path/puzzles_data/zebra_train_data_new.csv",
     )
     parser.add_argument("--run_name", type=str, default=None)
     parser.add_argument("--lr", type=float, default=1e-4)
@@ -180,7 +180,7 @@ if __name__ == "__main__":
     max_sol_len = args.max_sol_len
 
     if save_model_name is None:
-        save_model_name = f"/scratch/gpfs/SJLESLIE/prakhar/zebra/gpt2_zebra_sft_{seed_value}_{n_dim}d_{n_layers}l_{n_heads}h_{lr}lr_random{int(random_seq_order)}_maxsollen{max_sol_len}"
+        save_model_name = f"/scratch/path/zebra/gpt2_zebra_sft_{seed_value}_{n_dim}d_{n_layers}l_{n_heads}h_{lr}lr_random{int(random_seq_order)}_maxsollen{max_sol_len}"
     if run_name is None:
         run_name = f"zebra_sft_{seed_value}_{n_dim}d_{n_layers}l_{n_heads}h_{lr}lr_random{int(random_seq_order)}_maxsollen{max_sol_len}"
 
@@ -307,7 +307,7 @@ if __name__ == "__main__":
     )
 
     training_args = TrainingArguments(
-        output_dir=f"/scratch/gpfs/SJLESLIE/prakhar/zebra/results_{run_name}",
+        output_dir=f"/scratch/path/zebra/results_{run_name}",
         num_train_epochs=num_epochs,
         per_device_train_batch_size=32,
         per_device_eval_batch_size=32,

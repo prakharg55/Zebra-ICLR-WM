@@ -73,7 +73,7 @@ def main(model_path, model_out_dir, n_dim=256, n_layers=4, n_heads=4, max_sol_le
         pad_token="<|endoftext|>",
     )
     wl_tokenizer.save_pretrained(
-        f"/scratch/gpfs/SJLESLIE/prakhar/models_for_grpo/{model_name}"
+        f"/scratch/path/models_for_grpo/{model_name}"
     )
 
     config = GPT2Config(
@@ -100,6 +100,6 @@ def main(model_path, model_out_dir, n_dim=256, n_layers=4, n_heads=4, max_sol_le
 
 
 if __name__ == "__main__":
-    model_path = "/scratch/gpfs/SJLESLIE/prakhar/zebra/gpt2_zebra_sft_55_256d_4l_4h_0.0001lr_random1_maxsollen9"
-    model_out_dir = "/scratch/gpfs/SJLESLIE/prakhar/zebra/models_for_grpo"
+    model_path = "/scratch/path/zebra/gpt2_zebra_sft_55_256d_4l_4h_0.0001lr_random1_maxsollen9"
+    model_out_dir = "/scratch/path/zebra/models_for_grpo"
     main(model_path, model_out_dir)

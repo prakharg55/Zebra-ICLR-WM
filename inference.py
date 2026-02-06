@@ -62,12 +62,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--model_name",
         type=str,
-        default="/scratch/gpfs/SJLESLIE/prakhar/zebra/models_for_grpo/gpt2_zebra_sft_55_256d_4l_4h_0.0001lr_random1_maxsollen9",
+        default="/scratch/path/zebra/models_for_grpo/gpt2_zebra_sft_55_256d_4l_4h_0.0001lr_random1_maxsollen9",
     )
     parser.add_argument(
         "--test_data_file",
         type=str,
-        default="/scratch/gpfs/SJLESLIE/prakhar/puzzles_data/zebra_test_data_new.csv",
+        default="/scratch/path/puzzles_data/zebra_test_data_new.csv",
     )
     parser.add_argument("--max_sol_len", type=int, default=9)
 

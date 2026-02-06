@@ -229,21 +229,23 @@ def reward_func_order(prompts, completions, **kwargs):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cell_share", type=float, default=0.5)
+    parser.add_argument(
+        "--cell_share", type=float, default=0.5
+    )  # cellshare 0.9 corresponds to 0.9:0.1 solver:order weight
     parser.add_argument("--random_seq_order", type=int, default=0)  # 0 for solver order
     parser.add_argument("--seed_value", type=int, default=55)
-    parser.add_argument("--num_epochs", type=int, default=7)
+    parser.add_argument("--num_epochs", type=int, default=6)
     parser.add_argument("--eval_size", type=int, default=512)
     parser.add_argument(
         "--model_name",
         type=str,
-        default="/scratch/gpfs/SJLESLIE/prakhar/zebra/models_for_grpo/gpt2_zebra_sft_55_256d_4l_4h_0.0001lr_random1_maxsollen9",
+        default="/scratch/path/zebra/models_for_grpo/gpt2_zebra_sft_55_256d_4l_4h_0.0001lr_random1_maxsollen9",
     )
     parser.add_argument("--save_model_name", type=str, default=None)
     parser.add_argument(
         "--train_data_file",
         type=str,
-        default="/scratch/gpfs/SJLESLIE/prakhar/puzzles_data/zebra_train_data_new.csv",
+        default="/scratch/path/puzzles_data/zebra_train_data_new.csv",
     )
     parser.add_argument("--run_name", type=str, default=None)
     parser.add_argument("--lr", type=float, default=1e-6)
@@ -437,7 +439,7 @@ if __name__ == "__main__":
     )
 
     training_args = GRPOConfig(
-        output_dir=f"/scratch/gpfs/SJLESLIE/prakhar/zebra/results_{run_name}",
+        output_dir=f"/scratch/path/zebra/results_{run_name}",
         num_train_epochs=num_epochs,
         per_device_train_batch_size=128,
         per_device_eval_batch_size=128,
